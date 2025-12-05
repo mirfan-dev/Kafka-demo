@@ -1,0 +1,47 @@
+# ========================
+# Server configuration
+# ========================
+server:
+  port: 9093  # Port on which the Order Service will run
+
+# ========================
+# Spring Boot application settings
+# ========================
+spring:
+  application:
+    name: ORDER-SERVICE  # Service name for Eureka
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/order_service_db
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # create / update / validate / none
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  cloud:
+    stream:
+      kafka:
+        binder:
+          brokers:
+            -localhost: 9092     #  your default Kafka port
+          auto-create-topics: true    # optional - lets Spring create topic automatically
+      bindings:
+        orderCreated-out-0:
+          destination: order.event
+          content-type: application/json
+          group: ${spring.application.name}
+
+# ========================
+# Eureka client configuration
+# ========================
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
