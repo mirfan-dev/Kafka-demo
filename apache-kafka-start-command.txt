@@ -1,0 +1,23 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+
+PS E:\Microservice Project 12.0> docker pull apache/kafka:4.1.0
+4.1.0: Pulling from apache/kafka
+57f9d6575194: Download complete
+1e7ff3c422db: Download complete
+f5746fcc910a: Download complete
+fb760d495f93: Download complete
+56f63c25ccc7: Download complete
+cf466e9ba1cf: Download complete
+60930a4e944b: Download complete
+5621607a4a73: Download complete
+5acb7b35446c: Download complete
+6a46580b9894: Download complete
+Digest: sha256:bff074a5d0051dbc0bbbcd25b045bb1fe84833ec0d3c7c965d1797dd289ec88f
+Status: Downloaded newer image for apache/kafka:4.1.0
+docker.io/apache/kafka:4.1.0
+PS E:\Microservice Project 12.0> docker run -d -p 9092:9092 apache/kafka:4.1.0
+bda7da7ed0817dc802efe23d56f58249a1f50ba93cfe096741dfded2885c7892
+PS E:\Microservice Project 12.0>
